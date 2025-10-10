@@ -1,24 +1,41 @@
-<!DOCTYPE html>
-<html lang="en">
+  <!DOCTYPE html>
+  <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Atividade</title>
-    <link rel="stylesheet" href="style.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Cadastro de Nomes</title>
+    <script src="https://unpkg.com/htmx.org@1.9.2"></script>
+    <style>
+    </style>
   </head>
   <body>
-    <header>
-      <h1 id="sobremim" onclick="window.location.href='sobremim.html'" style="cursor: pointer;" >Sobre mim</h1>
-      <img
-        src="https://static.wikia.nocookie.net/jjba/images/a/a3/Profile_Jotaro_Part_4.png/revision/latest?cb=20200702214922&path-prefix=pt-br"
-        alt="" id="jotaro"
-      />
-    </header>
-    <div class="container">
-      <div class="itens"><h1>Olá, usuário! Seja bem-vindo à minha página. Sinta-se à vontade para explorar todas as peculiaridades e esquisitices que temos por aqui</h1></div>
+    <h1>Cadastro de Nomes</h1>
+
+    <form
+      hx-post="https://ola-tp1.onrender.com/nomes"
+      hx-target="#response"
+      hx-swap="innerHTML"
+    >
+      <label for="nome">Digite um nome:</label><br />
+      <input type="text" name="nome" id="nome" required />
+      <button type="submit">Salvar Nome</button>
+    </form>
+
+    <div id="response">
     </div>
-    <footer id="rodape">
-      <h1 id="feitopormbm">Feito por Matheus Barcelos Mendes</h1>
-    </footer>
+
+    <hr />
+
+    <button
+      hx-get="https://ola-tp1.onrender.com/nomes"
+      hx-target="#nomes-lista"
+      hx-swap="innerHTML"
+    >
+      Mostrar Nomes Cadastrados
+    </button>
+
+    <div id="nomes-lista">
+    </div>
+
   </body>
-</html>
+  </html>
